@@ -1,0 +1,9 @@
+package com.primehaven.authservice;
+import java.time.Instant;import java.util.Map;import javax.crypto.SecretKey;import javax.crypto.spec.SecretKeySpec;
+import org.springframework.beans.factory.annotation.Value;import org.springframework.http.ResponseEntity;import org.springframework.security.oauth2.jose.jws.MacAlgorithm;import org.springframework.security.oauth2.jwt.*;import org.springframework.web.bind.annotation.*;import jakarta.validation.Valid;import jakarta.validation.constraints.NotBlank;
+@RestController @RequestMapping("/api/auth") public class AuthController {
+ private final JwtEncoder encoder; public AuthController(@Value("${security.jwt.secret}") String secret){byte[] key=secret.getBytes(); SecretKey sk=new SecretKeySpec(key,"HmacSHA256"); this.encoder=new NimbusJwtEncoder(new com.nimbusds.jose.jwk.source.ImmutableSecret<>(sk));}
+ public record LoginRequest(@NotBlank String username,@NotBlank String password){}
+ @PostMapping("/login") public ResponseEntity<?> login(@Valid @RequestBody LoginRequest req){String role; if(req.username().equals("agent")&&req.password().equals("agent123"))role="AGENT";else if(req.username().equals("client")&&req.password().equals("client123"))role="CLIENT";else return ResponseEntity.status(401).body(Map.of("error","Invalid username or password")); Instant now=Instant.now(); JwtClaimsSet claims=JwtClaimsSet.builder().issuer("primehaven-auth").subject(req.username()).issuedAt(now).expiresAt(now.plusSeconds(3600)).claim("role",role).build(); JwsHeader header=JwsHeader.with(MacAlgorithm.HS256).build(); String token=encoder.encode(JwtEncoderParameters.from(header,claims)).getTokenValue(); return ResponseEntity.ok(Map.of("accessToken",token,"tokenType","Bearer","expiresIn",3600,"role",role)); }
+ @GetMapping("/health") public Map<String,String> health(){return Map.of("status","UP");}
+}

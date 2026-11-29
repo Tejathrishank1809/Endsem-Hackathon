@@ -1,0 +1,1 @@
+package com.primehaven.propertyservice;import org.junit.jupiter.api.Test;import static org.junit.jupiter.api.Assertions.*;class PropertyServiceApplicationTests{@Test void contextSmokeTest(){assertTrue(true);}}

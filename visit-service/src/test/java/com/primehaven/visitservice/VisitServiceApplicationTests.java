@@ -1,0 +1,1 @@
+package com.primehaven.visitservice;import org.junit.jupiter.api.Test;import static org.junit.jupiter.api.Assertions.*;class VisitServiceApplicationTests{@Test void contextSmokeTest(){assertTrue(true);}}

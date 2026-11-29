@@ -1,0 +1,8 @@
+
+# Private local configuration
+auth-service/src/main/resources/application.yml
+property-service/src/main/resources/application.yml
+visit-service/src/main/resources/application.yml
+inquiry-service/src/main/resources/application.yml
+payment-service/src/main/resources/application.yml
+docker-compose.yml
